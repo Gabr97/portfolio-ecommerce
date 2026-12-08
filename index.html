@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriel Gonçalves — Portfólio E-commerce</title>
+<meta name="description" content="Portfólio de Gabriel Gonçalves: criação de lojas virtuais personalizadas em Shopify, Bagy e Nuvemshop, layout profissional, UX/UI e banners.">
+<meta property="og:title" content="Gabriel Gonçalves — Portfólio E-commerce">
+<meta property="og:description" content="Lojas virtuais personalizadas em Shopify, Bagy e Nuvemshop.">
+<meta property="og:image" content="assets/projetos/2.png">
+<meta name="theme-color" content="#161616">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#161616;
+    --bg-2:#1e1e1e;
+    --bg-3:#262626;
+    --white:#ffffff;
+    --soft:#cfcfcf;
+    --mid:#8c8c8c;
+    --line:#2c2c2c;
+    --display:"Bebas Neue","Oswald","Arial Narrow",Impact,sans-serif;
+    --sans:"Montserrat",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+    --pad:clamp(20px,6vw,90px);
+    --max:1320px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{background:var(--bg);color:var(--white);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button,input{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--white);outline-offset:3px}
+  ::selection{background:var(--white);color:var(--bg)}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  .display{font-family:var(--display);font-weight:400;line-height:.88;letter-spacing:.005em;text-transform:uppercase}
+  .small{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  .bar{width:clamp(110px,13vw,190px);height:clamp(8px,.85vw,12px);background:var(--white);margin-bottom:clamp(22px,2.6vw,36px)}
+  .tag{display:inline-block;background:var(--white);color:var(--bg);font-weight:800;text-transform:uppercase;letter-spacing:.02em;line-height:1;padding:.24em .42em .2em}
+  .sec{padding:clamp(90px,11vw,160px) 0}
+  .sec-title{font-size:clamp(64px,8.4vw,128px)}
+  .sec-intro{color:var(--soft);font-size:15px;max-width:440px}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:clamp(44px,5vw,80px)}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--white);color:var(--bg);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:16px 28px;border:2px solid var(--white);cursor:pointer;transition:background .2s,color .2s}
+  .btn:hover{background:transparent;color:var(--white)}
+  .btn.ghost{background:transparent;color:var(--white)}
+  .btn.ghost:hover{background:var(--white);color:var(--bg)}
+  .btn.dark{background:var(--bg);color:var(--white);border-color:var(--bg)}
+  .btn.dark:hover{background:transparent;color:var(--bg)}
+
+  /* ---------- HEADER ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+  header.solid{background:rgba(22,22,22,.92);backdrop-filter:blur(12px);border-color:var(--line)}
+  .nav{display:flex;justify-content:space-between;align-items:center;height:76px}
+  .mark{font-family:var(--display);font-size:30px;line-height:1;letter-spacing:.02em}
+  .nav ul{display:flex;gap:30px;list-style:none}
+  .nav ul a{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);transition:color .2s}
+  .nav ul a:hover{color:var(--white)}
+  .nav .btn{padding:11px 18px;font-size:11px}
+  .burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer;position:relative}
+  .burger span{position:absolute;left:8px;right:8px;height:2px;background:var(--white);transition:transform .3s,top .3s,opacity .2s}
+  .burger span:nth-child(1){top:13px}.burger span:nth-child(2){top:19px}.burger span:nth-child(3){top:25px}
+  body.menu-open .burger span:nth-child(1){top:19px;transform:rotate(45deg)}
+  body.menu-open .burger span:nth-child(2){opacity:0}
+  body.menu-open .burger span:nth-child(3){top:19px;transform:rotate(-45deg)}
+  .mobile-menu{position:fixed;inset:0;z-index:55;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);gap:8px;transform:translateY(-100%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+  body.menu-open .mobile-menu{transform:none}
+  .mobile-menu a{font-family:var(--display);font-size:64px;line-height:1}
+
+  /* ---------- HERO ---------- */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:120px var(--pad) 60px;position:relative}
+  .hero-inner{display:inline-flex;flex-direction:column}
+  .hero-name{font-size:clamp(13px,1.6vw,21px);font-weight:500;margin-bottom:-.15em;padding-left:.3em}
+  .hero h1{font-size:clamp(104px,19vw,300px)}
+  .hero .tag{align-self:flex-end;font-size:clamp(16px,2.1vw,30px);margin-top:.15em}
+  .hero-pitch{max-width:560px;text-align:center;color:var(--soft);font-size:clamp(14px,1.2vw,17px);margin:clamp(36px,4vw,52px) auto 30px}
+  .hero-pitch b{color:var(--white);font-weight:700}
+  .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--mid)}
+  .scroll-hint i{width:1px;height:42px;background:linear-gradient(var(--mid),transparent);animation:drip 2s ease-in-out infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ---------- TICKER ---------- */
+  .ticker{background:var(--white);color:var(--bg);overflow:hidden;padding:14px 0;border-block:1px solid var(--white)}
+  .ticker-track{display:flex;width:max-content;animation:slide 38s linear infinite}
+  .ticker span{font-family:var(--display);font-size:clamp(26px,2.6vw,38px);line-height:1;padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:44px}
+  .ticker span::after{content:"";width:10px;height:10px;background:var(--bg)}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* ---------- TRABALHOS (rail) ---------- */
+  .works{padding-top:clamp(90px,10vw,140px)}
+  .works h2{text-align:center;font-size:clamp(40px,4.6vw,66px);margin-bottom:clamp(28px,4vw,52px)}
+  .rail{position:relative;overflow:hidden}
+  .rail-track{display:flex;gap:14px;width:max-content;animation:slide 70s linear infinite}
+  .rail:hover .rail-track{animation-play-state:paused}
+  .rcard{width:clamp(220px,22vw,320px);height:clamp(380px,44vw,620px);flex:none;overflow:hidden;background:#fff;cursor:zoom-in;border:0;padding:0}
+  .rcard img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:object-position 6s ease-in-out}
+  .rcard:hover img{object-position:50% 100%}
+  .rail::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(0deg,var(--bg) 4%,rgba(22,22,22,0));pointer-events:none}
+  .platforms{text-align:center;padding:0 var(--pad);position:relative;z-index:2;margin-top:-40px}
+  .platforms p{font-size:clamp(12px,1.1vw,15px);color:var(--soft);margin-bottom:14px}
+  .logos{display:flex;justify-content:center;align-items:center;gap:clamp(22px,2.8vw,40px);flex-wrap:wrap}
+  .logo-tile{display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .logo{display:block;width:auto;max-width:100%;filter:brightness(0) invert(1)}
+  .logo.shopify{height:34px}
+  .logo.bagy{height:32px}
+  .logo.nuvem{height:46px}
+
+  /* ---------- CASES ---------- */
+  .cases{border-top:1px solid var(--line);position:relative;overflow:hidden}
+  .cases::before{content:"";position:absolute;inset:0;width:min(var(--max),100%);margin:0 auto;pointer-events:none;
+    background:linear-gradient(to right,rgba(255,255,255,.065) 1px,transparent 1px) 0 0/25% 100%;
+    border-right:1px solid rgba(255,255,255,.065);
+    -webkit-mask:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent)}
+  .cases .wrap{position:relative;z-index:1}
+  .case{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,5vw,80px);align-items:center;padding:clamp(50px,6vw,90px) 0;border-bottom:1px solid var(--line)}
+  .case:first-of-type{padding-top:0}
+  .case:nth-of-type(even) .case-info{order:2}
+  .case-num{font-family:var(--display);font-size:clamp(22px,2vw,28px);color:var(--mid);line-height:1}
+  .case h3{font-family:var(--display);font-weight:400;font-size:clamp(54px,6vw,92px);line-height:.88;margin:14px 0 16px}
+  .case .seg{display:inline-block;margin-bottom:22px}
+  .case p{color:var(--soft);font-size:15px;max-width:460px}
+  .deliv{list-style:none;margin:26px 0 32px;display:flex;flex-direction:column;gap:9px}
+  .deliv li::before{content:"."}
+  .case .btn{padding:13px 22px;font-size:11px}
+
+  .browser{background:var(--bg-3);border-radius:10px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+  .browser-bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#2e2e2e}
+  .browser-bar i{width:10px;height:10px;border-radius:50%;background:#4a4a4a}
+  .browser-bar span{margin-left:12px;flex:1;height:18px;border-radius:4px;background:#232323;font-size:10px;color:var(--mid);display:flex;align-items:center;padding:0 10px;max-width:260px}
+  .viewport{height:clamp(380px,42vw,600px);overflow-y:auto;background:#fff;scrollbar-width:thin;scrollbar-color:#bbb #fff;position:relative}
+  .viewport img{width:100%;height:auto}
+  .vp-hint{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;color:var(--mid)}
+  .vp-hint button{background:none;border:0;cursor:pointer;color:var(--soft);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:2px}
+  .vp-hint button:hover{color:var(--white)}
+
+  /* ---------- BANNERS ---------- */
+  .banners{background:var(--bg-2);border-top:1px solid var(--line)}
+  .banners-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,5vw,80px);align-items:start}
+  .banners-text{position:sticky;top:120px}
+  .banners-text p{color:var(--soft);font-size:15px;margin:24px 0 30px;max-width:420px}
+  .banners-text ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:34px}
+  .banners-text li::before{content:"."}
+  .banner-img{cursor:zoom-in;background:#fff;border:0;padding:0;display:block;width:100%}
+  .banner-img img{width:100%;height:auto}
+  .banner-list{display:flex;flex-direction:column;gap:clamp(20px,2.5vw,32px)}
+
+  /* ---------- SERVIÇOS ---------- */
+  .services{position:relative;overflow:hidden;border-top:1px solid var(--line)}
+  .services-bg{position:absolute;right:-8%;top:-10%;bottom:-10%;width:60%;display:flex;gap:16px;transform:rotate(-8deg) scale(1.1);filter:grayscale(1) blur(9px) brightness(.8);opacity:.55;pointer-events:none}
+  .services-bg img{width:50%;height:100%;object-fit:cover;object-position:top}
+  .services::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--bg) 30%,rgba(22,22,22,.3) 100%);pointer-events:none}
+  .services .wrap{position:relative;z-index:2}
+  .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:clamp(44px,5vw,72px);max-width:900px}
+  .svc{background:rgba(22,22,22,.88);padding:clamp(26px,3vw,40px);transition:background .25s}
+  .svc:hover{background:rgba(38,38,38,.95)}
+  .svc b{font-family:var(--display);font-weight:400;font-size:40px;line-height:1;color:var(--mid);display:block;margin-bottom:18px}
+  .svc h3{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+  .svc p{font-size:14px;color:var(--soft)}
+
+  /* ---------- PLATAFORMAS ---------- */
+  .plat{border-top:1px solid var(--line)}
+  .plat-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:14px}
+  .pcard{background:var(--bg-2);padding:clamp(28px,3vw,44px);display:flex;flex-direction:column;gap:18px}
+  .pcard .logo-tile{align-self:flex-start}
+  .logo.shopify,.pcard.main .logo{filter:none}
+  .pcard .logo.shopify{height:44px}
+  .pcard .logo.bagy{height:40px}
+  .pcard .logo.nuvem{height:58px}
+  .pcard p{color:var(--soft);font-size:14px}
+  .pcard ul{list-style:none;margin-top:auto;padding-top:10px;display:flex;flex-direction:column;gap:8px}
+  .pcard li::before{content:"."}
+  .pcard.main{background:var(--white);color:var(--bg)}
+  .pcard.main p{color:#444}
+  .pcard.main .tag{background:var(--bg);color:var(--white);font-size:14px;align-self:flex-start}
+
+  /* ---------- PROCESSO ---------- */
+  .process{border-top:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;list-style:none}
+  .step{background:var(--bg-2);padding:clamp(26px,2.6vw,36px);position:relative;min-height:280px;display:flex;flex-direction:column}
+  .step b{font-family:var(--display);font-weight:400;font-size:clamp(70px,7vw,104px);line-height:.8;color:var(--white)}
+  .step h3{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin:auto 0 10px;padding-top:40px}
+  .step p{font-size:14px;color:var(--soft)}
+
+  /* ---------- FAQ ---------- */
+  .faq{border-top:1px solid var(--line)}
+  .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(40px,6vw,100px)}
+  details{border-bottom:1px solid var(--line)}
+  details:first-child{border-top:1px solid var(--line)}
+  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:var(--display);font-size:34px;line-height:1;transition:transform .25s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--soft);font-size:14px;max-width:600px;padding-bottom:24px}
+
+  /* ---------- CONTATO ---------- */
+  .contact{background:var(--white);color:var(--bg);text-align:center}
+  .contact .bar{background:var(--bg);margin:0 auto clamp(26px,3vw,40px)}
+  .contact h2{font-size:clamp(76px,11.5vw,180px)}
+  .contact p{color:#444;max-width:500px;margin:26px auto 40px;font-size:15px}
+  .contact-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .contact .btn.ghost{color:var(--bg);border-color:var(--bg)}
+  .contact .btn.ghost:hover{background:var(--bg);color:var(--white)}
+  footer{border-top:1px solid var(--line)}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:30px 0;color:var(--mid)}
+  .foot .mark{color:var(--white)}
+
+  /* ---------- WHATSAPP FLUTUANTE ---------- */
+  .wa{position:fixed;right:22px;bottom:22px;z-index:50;width:56px;height:56px;border-radius:50%;background:var(--white);color:var(--bg);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transform:scale(0);transition:transform .3s}
+  .wa.show{transform:scale(1)}
+  .wa svg{width:28px;height:28px}
+
+  /* ---------- LIGHTBOX ---------- */
+  .lb{position:fixed;inset:0;background:rgba(10,10,10,.97);z-index:100;display:none;flex-direction:column}
+  .lb.open{display:flex}
+  .lb-top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px var(--pad);border-bottom:1px solid var(--line)}
+  .lb-top h3{font-family:var(--display);font-weight:400;font-size:34px;line-height:1}
+  .lb-top button{background:var(--white);color:var(--bg);border:0;padding:10px 18px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+  .lb-body{flex:1;overflow:auto;padding:30px var(--pad) 60px}
+  .lb-body img{margin:0 auto;width:auto;max-width:min(1400px,100%);height:auto}
+
+  /* ---------- REVEAL ---------- */
+  .rv{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s ease}
+  .rv.in{opacity:1;transform:none}
+
+  @media (max-width:980px){
+    .nav ul,.nav .btn{display:none}
+    .burger{display:block}
+    .case,.banners-grid,.faq-grid{grid-template-columns:1fr}
+    .case:nth-of-type(even) .case-info{order:0}
+    .banners-text{position:static}
+    .plat-grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .services-bg{width:100%;right:-50%;opacity:.3}
+  }
+  @media (max-width:600px){
+    .svc-grid,.steps{grid-template-columns:1fr}
+    .step{min-height:0}
+    .viewport{height:460px}
+    .scroll-hint{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .ticker-track,.rail-track{animation:none}
+    .rv{opacity:1;transform:none;transition:none}
+    .rcard img{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="hd">
+  <div class="wrap nav">
+    <a href="#" class="mark" aria-label="Início">GG</a>
+    <ul>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#banners">Banners</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#processo">Processo</a></li>
+      <li><a href="#faq">Dúvidas</a></li>
+    </ul>
+    <a href="#contato" class="btn">Solicitar orçamento</a>
+    <button class="burger" id="burger" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu" id="mmenu">
+  <a href="#projetos">Projetos</a>
+  <a href="#banners">Banners</a>
+  <a href="#servicos">Serviços</a>
+  <a href="#processo">Processo</a>
+  <a href="#contato">Contato</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner rv">
+    <span class="hero-name">GABRIEL GONÇALVES</span>
+    <h1 class="display">Portfólio</h1>
+    <span class="tag">E-commerce</span>
+  </div>
+  <p class="hero-pitch rv">Crio <b>lojas virtuais personalizadas</b> — layout profissional, UX/UI focado em vendas e banners — em <b>Shopify</b>, Bagy e Nuvemshop.</p>
+  <div class="hero-actions rv">
+    <a href="#projetos" class="btn">Ver projetos</a>
+    <a href="#contato" class="btn ghost">Solicitar orçamento</a>
+  </div>
+  <div class="scroll-hint small" aria-hidden="true">Role<i></i></div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Layout profissional</span><span>Shopify</span><span>UX/UI focado em vendas</span><span>Banners</span><span>Bagy</span><span>Nuvemshop</span><span>Mobile first</span><span>Identidade de marca</span>
+    <span>Layout profissional</span><span>Shopify</span><span>UX/UI focado em vendas</span><span>Banners</span><span>Bagy</span><span>Nuvemshop</span><span>Mobile first</span><span>Identidade de marca</span>
+  </div>
+</div>
+
+<!-- TRABALHOS REALIZADOS -->
+<section class="works" id="trabalhos">
+  <h2 class="display rv">Trabalhos realizados</h2>
+  <div class="rail">
+    <div class="rail-track" id="rail">
+      <button class="rcard" data-src="assets/projetos/7.png" data-title="Danzi"><img src="assets/projetos/7.png" alt="Loja Danzi" decoding="async"></button>
+      <button class="rcard" data-src="assets/projetos/5.png" data-title="CZ Store"><img src="assets/projetos/5.png" alt="Loja CZ Store" decoding="async"></button>
+      <button class="rcard" data-src="assets/projetos/2.png" data-title="Casa das Camisas"><img src="assets/projetos/2.png" alt="Loja Casa das Camisas" decoding="async"></button>
+      <button class="rcard" data-src="assets/projetos/6.png" data-title="Menela"><img src="assets/projetos/6.png" alt="Loja Menela" decoding="async"></button>
+      <button class="rcard" data-src="assets/projetos/4.png" data-title="Rauk"><img src="assets/projetos/4.png" alt="Loja Rauk" decoding="async"></button>
+      <button class="rcard" data-src="assets/projetos/3.png" data-title="Mística Pratas"><img src="assets/projetos/3.png" alt="Loja Mística Pratas" decoding="async"></button>
+    </div>
+  </div>
+  <div class="platforms rv">
+    <p>Lojas virtuais desenvolvidas nas plataformas</p>
+    <div class="logos">
+      <span class="logo-tile"><img class="logo shopify" src="assets/logos/shopify-branco.png" alt="Shopify"></span>
+      <span class="logo-tile"><img class="logo bagy" src="assets/logos/bagy-cor.png" alt="Bagy"></span>
+      <span class="logo-tile"><img class="logo nuvem" src="assets/logos/nuvemshop-cor.png" alt="Nuvemshop"></span>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section class="sec cases" id="projetos" style="margin-top:clamp(90px,10vw,140px)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="bar rv"></div><h2 class="display sec-title rv">Projetos em<br>destaque</h2></div>
+      <p class="sec-intro rv">Role dentro de cada tela para navegar pela loja completa, ou abra a página inteira em tamanho real.</p>
+    </div>
+
+    <article class="case">
+      <div class="case-info rv">
+        <span class="case-num">01</span>
+        <h3>Danzi</h3>
+        <span class="tag small seg">Berloques e pratas</span>
+        <p>Campanha de Natal com faixa de preço em destaque, compra por categoria, vitrines “Queridinhos” e seção institucional da marca.</p>
+        <ul class="deliv small"><li>Layout da loja</li><li>Campanha de Natal</li><li>Banners</li></ul>
+        <button class="btn ghost" data-open="assets/projetos/7.png" data-title="Danzi">Ver página completa</button>
+      </div>
+      <div class="rv">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Danzi</span></div>
+          <div class="viewport" tabindex="0" aria-label="Página da loja Danzi"><img loading="lazy" decoding="async" src="assets/projetos/7.png" alt="Página completa da loja Danzi"></div></div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="case-info rv">
+        <span class="case-num">02</span>
+        <h3>CZ Store</h3>
+        <span class="tag small seg">Moda feminina</span>
+        <p>Campanha de Black Friday na abertura, vitrines por estilo, novidades, best sellers e navegação por tamanho.</p>
+        <ul class="deliv small"><li>Layout da loja</li><li>Campanha Black Friday</li><li>Compra por tamanho</li></ul>
+        <button class="btn ghost" data-open="assets/projetos/5.png" data-title="CZ Store">Ver página completa</button>
+      </div>
+      <div class="rv">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>CZ Store</span></div>
+          <div class="viewport" tabindex="0" aria-label="Página da loja CZ Store"><img loading="lazy" decoding="async" src="assets/projetos/5.png" alt="Página completa da loja CZ Store"></div></div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="case-info rv">
+        <span class="case-num">03</span>
+        <h3>Casa das<br>Camisas</h3>
+        <span class="tag small seg">Moda masculina multimarcas</span>
+        <p>Loja multimarcas com vitrine de grifes, kits promocionais e banners de campanha em destaque logo na primeira dobra.</p>
+        <ul class="deliv small"><li>Layout da loja</li><li>Banners de campanha</li><li>Vitrine de marcas</li></ul>
+        <button class="btn ghost" data-open="assets/projetos/2.png" data-title="Casa das Camisas">Ver página completa</button>
+      </div>
+      <div class="rv">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Casa das Camisas</span></div>
+          <div class="viewport" tabindex="0" aria-label="Página da loja Casa das Camisas"><img loading="lazy" decoding="async" src="assets/projetos/2.png" alt="Página completa da loja Casa das Camisas"></div></div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="case-info rv">
+        <span class="case-num">04</span>
+        <h3>Mística<br>Pratas</h3>
+        <span class="tag small seg">Joias em prata</span>
+        <p>Identidade mística traduzida para o e-commerce: paleta roxa e dourada, categorias visuais e storytelling da marca ao longo da página.</p>
+        <ul class="deliv small"><li>Layout da loja</li><li>Direção visual</li><li>Banners</li></ul>
+        <button class="btn ghost" data-open="assets/projetos/3.png" data-title="Mística Pratas">Ver página completa</button>
+      </div>
+      <div class="rv">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Mística Pratas</span></div>
+          <div class="viewport" tabindex="0" aria-label="Página da loja Mística Pratas"><img loading="lazy" decoding="async" src="assets/projetos/3.png" alt="Página completa da loja Mística Pratas"></div></div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="case-info rv">
+        <span class="case-num">05</span>
+        <h3>Menela</h3>
+        <span class="tag small seg">Beleza · Venda internacional</span>
+        <p>Loja em inglês para o mercado internacional, com abas de produtos, compra por categoria e seções dedicadas a skin care e kits de henna.</p>
+        <ul class="deliv small"><li>Layout da loja</li><li>UX/UI de catálogo</li><li>Banners</li></ul>
+        <button class="btn ghost" data-open="assets/projetos/6.png" data-title="Menela">Ver página completa</button>
+      </div>
+      <div class="rv">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Menela</span></div>
+          <div class="viewport" tabindex="0" aria-label="Página da loja Menela"><img loading="lazy" decoding="async" src="assets/projetos/6.png" alt="Página completa da loja Menela"></div></div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="case-info rv">
+        <span class="case-num">06</span>
+        <h3>Rauk</h3>
+        <span class="tag small seg">Cuidados masculinos</span>
+        <p>Visual escuro e impactante, alinhado ao posicionamento da marca, com kits e combos em destaque e coleções por categoria.</p>
+        <ul class="deliv small"><li>Layout da loja</li><li>Seções de kits e combos</li><li>Banners</li></ul>
+        <button class="btn ghost" data-open="assets/projetos/4.png" data-title="Rauk">Ver página completa</button>
+      </div>
+      <div class="rv">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Rauk</span></div>
+          <div class="viewport" tabindex="0" aria-label="Página da loja Rauk"><img loading="lazy" decoding="async" src="assets/projetos/4.png" alt="Página completa da loja Rauk"></div></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- BANNERS -->
+<section class="sec banners" id="banners">
+  <div class="wrap banners-grid">
+    <div class="banners-text">
+      <div class="bar rv"></div>
+      <h2 class="display sec-title rv">Banners</h2>
+      <p class="rv">Banners criados a partir da identidade de cada marca: tipografia, fotografia e chamadas pensadas para destacar coleções, lançamentos e datas comerciais.</p>
+      <ul class="small rv">
+        <li>Coleções e lançamentos</li>
+        <li>Datas comerciais</li>
+        <li>Promoções e “compre e ganhe”</li>
+        <li>Versões desktop e mobile</li>
+      </ul>
+      <a href="#contato" class="btn rv">Quero banners</a>
+    </div>
+    <div class="banner-list">
+      <button class="banner-img rv" data-open="assets/projetos/banners-bemdalia.png" data-title="Bem Dália — Banners">
+        <img loading="lazy" decoding="async" src="assets/projetos/banners-bemdalia.png" alt="Banners criados para a Bem Dália">
+      </button>
+      <button class="banner-img rv" data-open="assets/projetos/banners-authentical.png" data-title="Authentical — Banners">
+        <img loading="lazy" decoding="async" src="assets/projetos/banners-authentical.png" alt="Banners criados para a Authentical">
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="sec services" id="servicos">
+  <div class="services-bg" aria-hidden="true">
+    <img loading="lazy" src="assets/projetos/5.png" alt="">
+    <img loading="lazy" src="assets/projetos/4.png" alt="">
+  </div>
+  <div class="wrap">
+    <div class="bar rv"></div>
+    <h2 class="display sec-title rv">Serviços<br>prestados</h2>
+    <div class="svc-grid rv">
+      <div class="svc"><b>01</b><h3>.Criação de lojas virtuais personalizadas</h3><p>Layout exclusivo, do zero, alinhado à identidade da marca — home, categorias, produto e institucionais.</p></div>
+      <div class="svc"><b>02</b><h3>.UX/UI design focado em vendas</h3><p>Navegação clara, vitrines estratégicas e uma experiência pensada para quem compra pelo celular.</p></div>
+      <div class="svc"><b>03</b><h3>.Banners e campanhas</h3><p>Peças para coleções, lançamentos e datas comerciais, em versões desktop e mobile.</p></div>
+      <div class="svc"><b>04</b><h3>.Manutenção e melhorias contínuas</h3><p>Atualizações, novas seções e ajustes a cada campanha do calendário comercial.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATAFORMAS -->
+<section class="sec plat" id="plataformas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="bar rv"></div><h2 class="display sec-title rv">Plataformas</h2></div>
+      <p class="sec-intro rv">Desenvolvo nas três — e recomendo a Shopify para marcas que querem crescer com liberdade de design e performance.</p>
+    </div>
+    <div class="plat-grid">
+      <article class="pcard main rv">
+        <span class="tag">Recomendada</span>
+        <span class="logo-tile"><img class="logo shopify" src="assets/logos/shopify-cor.png" alt="Shopify"></span>
+        <p>A plataforma de e-commerce mais completa do mundo: estável, rápida, com um ecossistema enorme de apps e liberdade total de personalização.</p>
+        <ul class="small"><li>Tema personalizado sob medida</li><li>Checkout de alta conversão</li><li>Pronta para vender no Brasil e no exterior</li></ul>
+      </article>
+      <article class="pcard rv">
+        <span class="logo-tile"><img class="logo bagy" src="assets/logos/bagy-cor.png" alt="Bagy"></span>
+        <p>Simples e prática, ideal para marcas de moda que também vendem pelo WhatsApp e Instagram.</p>
+        <ul class="small"><li>Layout personalizado</li><li>Banners e vitrines</li></ul>
+      </article>
+      <article class="pcard rv">
+        <span class="logo-tile"><img class="logo nuvem" src="assets/logos/nuvemshop-cor.png" alt="Nuvemshop"></span>
+        <p>Boa opção para começar no mercado brasileiro, com custo acessível e integrações locais.</p>
+        <ul class="small"><li>Layout personalizado</li><li>Banners e vitrines</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section class="sec process" id="processo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="bar rv"></div><h2 class="display sec-title rv">Processo</h2></div>
+      <p class="sec-intro rv">Etapas claras e aprovação em cada fase — você sabe exatamente o que está sendo feito.</p>
+    </div>
+    <ol class="steps">
+      <li class="step rv"><b>01</b><h3>.Briefing</h3><p>Entendo a marca, o público, os produtos e a plataforma ideal para o momento do negócio.</p></li>
+      <li class="step rv"><b>02</b><h3>.Layout</h3><p>Design da loja e dos banners para aprovação, em desktop e mobile.</p></li>
+      <li class="step rv"><b>03</b><h3>.Implementação</h3><p>Montagem na plataforma, com configurações, apps e integrações.</p></li>
+      <li class="step rv"><b>04</b><h3>.Lançamento</h3><p>Testes de compra, publicação e orientação para gerenciar a loja.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec faq" id="faq">
+  <div class="wrap faq-grid">
+    <div><div class="bar rv"></div><h2 class="display sec-title rv">Dúvidas</h2></div>
+    <div class="rv">
+      <details open><summary>Por que você recomenda a Shopify?</summary><p>Mais estabilidade, velocidade e liberdade de personalização, além de um ecossistema enorme de aplicativos. É uma plataforma que acompanha o crescimento da marca — inclusive para vender fora do Brasil.</p></details>
+      <details><summary>Também trabalha com Bagy e Nuvemshop?</summary><p>Sim. Desenvolvo layouts e banners nas duas e indico a melhor plataforma de acordo com o porte, o orçamento e os objetivos da loja.</p></details>
+      <details><summary>Já tenho uma loja. Dá para fazer só o redesign?</summary><p>Sim. É possível refazer só o layout, criar novos banners ou migrar a loja para a Shopify mantendo produtos e clientes.</p></details>
+      <details><summary>Quanto tempo leva?</summary><p>Depende do escopo e da quantidade de produtos. O prazo é definido no orçamento, após o briefing, com um cronograma por etapa.</p></details>
+      <details><summary>Você cria banners avulsos?</summary><p>Sim. Banners para campanhas, lançamentos e datas comerciais, para lojas novas ou já existentes.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="sec contact" id="contato">
+  <div class="wrap">
+    <div class="bar rv"></div>
+    <h2 class="display rv">Vamos criar<br>sua loja?</h2>
+    <p class="rv">Conte sobre o seu negócio e receba uma proposta personalizada para a sua loja online.</p>
+    <div class="contact-actions rv">
+      <a class="btn dark" href="https://wa.me/5519983351785" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot small">
+    <a href="#" class="mark">GG</a>
+    <span>© 2026 Gabriel Gonçalves · E-commerce</span>
+    <span>Shopify · Bagy · Nuvemshop</span>
+  </div>
+</footer>
+
+<a class="wa" id="wa" href="https://wa.me/5519983351785" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>
+</a>
+
+<div class="lb" id="lb" aria-hidden="true" role="dialog">
+  <div class="lb-top"><h3 id="lb-title"></h3><button id="lb-close">Fechar ×</button></div>
+  <div class="lb-body"><img id="lb-img" alt=""></div>
+</div>
+
+<script>
+  // Carrossel infinito
+  const rail = document.getElementById('rail');
+  [...rail.children].forEach(c => { const d = c.cloneNode(true); d.tabIndex = -1; d.setAttribute('aria-hidden','true'); rail.appendChild(d); });
+
+  // Header sólido + botão WhatsApp após rolar
+  const hd = document.getElementById('hd'), wa = document.getElementById('wa');
+  const onScroll = () => { hd.classList.toggle('solid', scrollY > 40); wa.classList.toggle('show', scrollY > innerHeight * .8); };
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // Menu mobile
+  document.getElementById('burger').onclick = () => document.body.classList.toggle('menu-open');
+  document.querySelectorAll('#mmenu a').forEach(a => a.onclick = () => document.body.classList.remove('menu-open'));
+
+  // Reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.08});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // Lightbox
+  const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbT = document.getElementById('lb-title');
+  const open = (src, title) => {
+    lbImg.src = src; lbImg.alt = title; lbT.textContent = title;
+    lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden';
+    lb.querySelector('.lb-body').scrollTop = 0; document.getElementById('lb-close').focus();
+  };
+  document.querySelectorAll('.rcard').forEach(c => c.addEventListener('click', () => open(c.dataset.src, c.dataset.title)));
+  document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => open(b.dataset.open, b.dataset.title)));
+  const close = () => { lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; };
+  document.getElementById('lb-close').onclick = close;
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-body')) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { close(); document.body.classList.remove('menu-open'); } });
+</script>
+</body>
+</html>
