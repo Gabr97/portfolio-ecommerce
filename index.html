@@ -75,7 +75,7 @@
   .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:120px var(--pad) 60px;position:relative}
   .hero-inner{display:inline-flex;flex-direction:column}
   .hero-name{font-size:clamp(13px,1.6vw,21px);font-weight:500;margin-bottom:-.15em;padding-left:.3em}
-  .hero h1{font-size:clamp(104px,19vw,300px)}
+  .hero h1{font-size:clamp(72px,17vw,270px);letter-spacing:-.01em;white-space:nowrap}
   .hero .tag{align-self:flex-end;font-size:clamp(16px,2.1vw,30px);margin-top:.15em}
   .hero-pitch{max-width:560px;text-align:center;color:var(--soft);font-size:clamp(14px,1.2vw,17px);margin:clamp(36px,4vw,52px) auto 30px}
   .hero-pitch b{color:var(--white);font-weight:700}
@@ -242,6 +242,7 @@
     .step{min-height:0}
     .viewport{height:460px}
     .scroll-hint{display:none}
+    .hero h1{font-size:21vw}
   }
   @media (prefers-reduced-motion:reduce){
     .ticker-track,.rail-track{animation:none}
