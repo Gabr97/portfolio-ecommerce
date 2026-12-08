@@ -237,12 +237,59 @@
     .steps{grid-template-columns:1fr 1fr}
     .services-bg{width:100%;right:-50%;opacity:.3}
   }
+  .only-mob{display:none}
   @media (max-width:600px){
+    .only-desk{display:none}.only-mob{display:inline}
+    .sec{padding:84px 0}
+    .nav{height:64px}
+    html{scroll-padding-top:64px}
     .svc-grid,.steps{grid-template-columns:1fr}
     .step{min-height:0}
-    .viewport{height:460px}
+
+    /* HERO mobile */
+    .hero{padding:92px var(--pad) 118px;text-align:center;overflow:hidden}
+    .hero::before{content:"";position:absolute;top:0;bottom:0;left:var(--pad);right:var(--pad);pointer-events:none;
+      background:linear-gradient(to right,rgba(255,255,255,.06) 1px,transparent 1px) 0 0/25% 100%;border-right:1px solid rgba(255,255,255,.06);
+      -webkit-mask:linear-gradient(to bottom,transparent 4%,#000 28%,#000 72%,transparent 96%);mask:linear-gradient(to bottom,transparent 4%,#000 28%,#000 72%,transparent 96%)}
+    .hero::after{content:"";position:absolute;left:50%;top:42%;width:120vw;height:60vw;transform:translate(-50%,-50%);pointer-events:none;
+      background:radial-gradient(closest-side,rgba(255,255,255,.07),transparent)}
+    .hero>*:not(.scroll-hint){position:relative;z-index:1}
+    .hero-inner{align-items:center}
+    .hero-name{display:flex;align-items:center;gap:10px;padding:0;margin:0 0 10px;font-size:11px;font-weight:600;letter-spacing:.24em;color:var(--soft)}
+    .hero-name::before,.hero-name::after{content:"";width:18px;height:1px;background:var(--mid)}
+    .hero h1{font-size:21vw;line-height:.84}
+    .hero .tag{align-self:center;font-size:14px;letter-spacing:.14em;padding:.42em .7em .36em;margin-top:14px}
+    .hero-pitch{font-size:15px;line-height:1.65;max-width:340px;margin:30px auto 34px;text-wrap:balance}
+    .hero-actions{flex-direction:column;width:100%;max-width:340px;margin:0 auto;gap:12px}
+    .hero-actions .btn{width:100%;justify-content:center;padding:18px 20px;font-size:12px}
+    .scroll-hint{bottom:26px}
+    .scroll-hint i{height:34px}
+
+    /* Botões cheios e iguais */
+    .case .btn,.banners-text .btn,.contact-actions .btn{width:100%;justify-content:center;padding:17px 20px;font-size:12px}
+    .contact-actions{max-width:340px;margin:0 auto}
+
+    /* Projetos: tela antes do botão, sem rolagem presa */
+    .case{display:flex;flex-direction:column;gap:0;padding:64px 0}
+    .case:first-of-type{padding-top:0}
+    .case-info{display:contents}
+    .case-info>*{align-self:flex-start}
+    .case-info>.btn{order:2;align-self:stretch;margin-top:16px}
+    .case>div:last-child{order:1}
+    .case h3{font-size:58px}
+    .deliv{margin:22px 0 28px}
+    .viewport{height:440px;overflow:hidden;cursor:zoom-in}
+    .viewport::after{content:"Toque para ver a página completa";position:absolute;left:0;right:0;bottom:0;padding:70px 16px 16px;text-align:center;
+      font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--white);
+      background:linear-gradient(to top,rgba(22,22,22,.92) 18%,rgba(22,22,22,0))}
+
+    /* Rodapé centralizado, livre do botão flutuante */
+    .foot{flex-direction:column;justify-content:center;text-align:center;gap:10px;padding:34px 0 104px}
+    .wa{right:16px;bottom:16px;width:54px;height:54px}
+  }
+  @media (max-width:600px) and (max-height:700px){
     .scroll-hint{display:none}
-    .hero h1{font-size:21vw}
+    .hero{padding-bottom:56px}
   }
   @media (prefers-reduced-motion:reduce){
     .ticker-track,.rail-track{animation:none}
@@ -283,7 +330,7 @@
     <h1 class="display">E-commerce</h1>
     <span class="tag">Portfólio</span>
   </div>
-  <p class="hero-pitch rv">Crio <b>lojas virtuais personalizadas</b> — layout profissional, UX/UI focado em vendas e banners — em <b>Shopify</b>, Bagy e Nuvemshop.</p>
+  <p class="hero-pitch rv">Crio <b>lojas virtuais personalizadas</b>&nbsp;— layout profissional, UX/UI focado em vendas e banners&nbsp;— em <b>Shopify</b>, Bagy e Nuvemshop.</p>
   <div class="hero-actions rv">
     <a href="#projetos" class="btn">Ver projetos</a>
     <a href="#contato" class="btn ghost">Solicitar orçamento</a>
@@ -327,7 +374,7 @@
   <div class="wrap">
     <div class="sec-head">
       <div><div class="bar rv"></div><h2 class="display sec-title rv">Projetos em<br>destaque</h2></div>
-      <p class="sec-intro rv">Role dentro de cada tela para navegar pela loja completa, ou abra a página inteira em tamanho real.</p>
+      <p class="sec-intro rv"><span class="only-desk">Role dentro de cada tela para navegar pela loja completa, ou abra a página inteira em tamanho real.</span><span class="only-mob">Toque em cada tela para abrir a página completa da loja em tamanho real.</span></p>
     </div>
 
     <article class="case">
@@ -580,6 +627,11 @@
   };
   document.querySelectorAll('.rcard').forEach(c => c.addEventListener('click', () => open(c.dataset.src, c.dataset.title)));
   document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => open(b.dataset.open, b.dataset.title)));
+  const mob = matchMedia('(max-width:600px)');
+  document.querySelectorAll('.case .viewport').forEach(v => v.addEventListener('click', () => {
+    if (!mob.matches) return;
+    const b = v.closest('.case').querySelector('[data-open]'); open(b.dataset.open, b.dataset.title);
+  }));
   const close = () => { lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; };
   document.getElementById('lb-close').onclick = close;
   lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-body')) close(); });
