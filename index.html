@@ -95,9 +95,9 @@
   .works{padding-top:clamp(90px,10vw,140px)}
   .works h2{text-align:center;font-size:clamp(40px,4.6vw,66px);margin-bottom:clamp(28px,4vw,52px)}
   .rail{position:relative;overflow:hidden}
-  .rail-track{display:flex;gap:14px;width:max-content;animation:slide 70s linear infinite}
+  .rail-track{display:flex;width:max-content;animation:slide 70s linear infinite;will-change:transform}
   .rail:hover .rail-track{animation-play-state:paused}
-  .rcard{width:clamp(220px,22vw,320px);height:clamp(380px,44vw,620px);flex:none;overflow:hidden;background:#fff;cursor:zoom-in;border:0;padding:0}
+  .rcard{width:clamp(220px,22vw,320px);height:clamp(380px,44vw,620px);flex:none;overflow:hidden;background:#fff;cursor:zoom-in;border:0;padding:0;margin-right:14px}
   .rcard img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:object-position 6s ease-in-out}
   .rcard:hover img{object-position:50% 100%}
   .rail::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(0deg,var(--bg) 4%,rgba(22,22,22,0));pointer-events:none}
@@ -120,8 +120,7 @@
   .case{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,5vw,80px);align-items:center;padding:clamp(50px,6vw,90px) 0;border-bottom:1px solid var(--line)}
   .case:first-of-type{padding-top:0}
   .case:nth-of-type(even) .case-info{order:2}
-  .case-num{font-family:var(--display);font-size:clamp(22px,2vw,28px);color:var(--mid);line-height:1}
-  .case h3{font-family:var(--display);font-weight:400;font-size:clamp(54px,6vw,92px);line-height:.88;margin:14px 0 16px}
+  .case h3{font-family:var(--display);font-weight:400;font-size:clamp(54px,6vw,92px);line-height:.88;margin:0 0 16px}
   .case .seg{display:inline-block;margin-bottom:22px}
   .case p{color:var(--soft);font-size:15px;max-width:460px}
   .deliv{list-style:none;margin:26px 0 32px;display:flex;flex-direction:column;gap:9px}
@@ -351,12 +350,12 @@
   <h2 class="display rv">Trabalhos realizados</h2>
   <div class="rail">
     <div class="rail-track" id="rail">
-      <button class="rcard" data-src="assets/projetos/7.png" data-title="Danzi"><img src="assets/projetos/7.png" alt="Loja Danzi" decoding="async"></button>
-      <button class="rcard" data-src="assets/projetos/5.png" data-title="CZ Store"><img src="assets/projetos/5.png" alt="Loja CZ Store" decoding="async"></button>
-      <button class="rcard" data-src="assets/projetos/2.png" data-title="Casa das Camisas"><img src="assets/projetos/2.png" alt="Loja Casa das Camisas" decoding="async"></button>
-      <button class="rcard" data-src="assets/projetos/6.png" data-title="Menela"><img src="assets/projetos/6.png" alt="Loja Menela" decoding="async"></button>
-      <button class="rcard" data-src="assets/projetos/4.png" data-title="Rauk"><img src="assets/projetos/4.png" alt="Loja Rauk" decoding="async"></button>
-      <button class="rcard" data-src="assets/projetos/3.png" data-title="Mística Pratas"><img src="assets/projetos/3.png" alt="Loja Mística Pratas" decoding="async"></button>
+      <button class="rcard" data-src="assets/projetos/7.png" data-title="Danzi"><img src="assets/thumbs/7.webp" alt="Loja Danzi" decoding="async"></button>
+      <button class="rcard" data-src="assets/projetos/5.png" data-title="CZ Store"><img src="assets/thumbs/5.webp" alt="Loja CZ Store" decoding="async"></button>
+      <button class="rcard" data-src="assets/projetos/2.png" data-title="Casa das Camisas"><img src="assets/thumbs/2.webp" alt="Loja Casa das Camisas" decoding="async"></button>
+      <button class="rcard" data-src="assets/projetos/6.png" data-title="Menela"><img src="assets/thumbs/6.webp" alt="Loja Menela" decoding="async"></button>
+      <button class="rcard" data-src="assets/projetos/4.png" data-title="Rauk"><img src="assets/thumbs/4.webp" alt="Loja Rauk" decoding="async"></button>
+      <button class="rcard" data-src="assets/projetos/3.png" data-title="Mística Pratas"><img src="assets/thumbs/3.webp" alt="Loja Mística Pratas" decoding="async"></button>
     </div>
   </div>
   <div class="platforms rv">
@@ -379,7 +378,6 @@
 
     <article class="case">
       <div class="case-info rv">
-        <span class="case-num">01</span>
         <h3>Danzi</h3>
         <span class="tag small seg">Berloques e pratas</span>
         <p>Campanha de Natal com faixa de preço em destaque, compra por categoria, vitrines “Queridinhos” e seção institucional da marca.</p>
@@ -394,7 +392,6 @@
 
     <article class="case">
       <div class="case-info rv">
-        <span class="case-num">02</span>
         <h3>CZ Store</h3>
         <span class="tag small seg">Moda feminina</span>
         <p>Campanha de Black Friday na abertura, vitrines por estilo, novidades, best sellers e navegação por tamanho.</p>
@@ -409,7 +406,6 @@
 
     <article class="case">
       <div class="case-info rv">
-        <span class="case-num">03</span>
         <h3>Casa das<br>Camisas</h3>
         <span class="tag small seg">Moda masculina multimarcas</span>
         <p>Loja multimarcas com vitrine de grifes, kits promocionais e banners de campanha em destaque logo na primeira dobra.</p>
@@ -424,7 +420,6 @@
 
     <article class="case">
       <div class="case-info rv">
-        <span class="case-num">04</span>
         <h3>Mística<br>Pratas</h3>
         <span class="tag small seg">Joias em prata</span>
         <p>Identidade mística traduzida para o e-commerce: paleta roxa e dourada, categorias visuais e storytelling da marca ao longo da página.</p>
@@ -439,7 +434,6 @@
 
     <article class="case">
       <div class="case-info rv">
-        <span class="case-num">05</span>
         <h3>Menela</h3>
         <span class="tag small seg">Beleza · Venda internacional</span>
         <p>Loja em inglês para o mercado internacional, com abas de produtos, compra por categoria e seções dedicadas a skin care e kits de henna.</p>
@@ -454,7 +448,6 @@
 
     <article class="case">
       <div class="case-info rv">
-        <span class="case-num">06</span>
         <h3>Rauk</h3>
         <span class="tag small seg">Cuidados masculinos</span>
         <p>Visual escuro e impactante, alinhado ao posicionamento da marca, com kits e combos em destaque e coleções por categoria.</p>
@@ -498,8 +491,8 @@
 <!-- SERVIÇOS -->
 <section class="sec services" id="servicos">
   <div class="services-bg" aria-hidden="true">
-    <img loading="lazy" src="assets/projetos/5.png" alt="">
-    <img loading="lazy" src="assets/projetos/4.png" alt="">
+    <img loading="lazy" decoding="async" src="assets/thumbs/5.webp" alt="">
+    <img loading="lazy" decoding="async" src="assets/thumbs/4.webp" alt="">
   </div>
   <div class="wrap">
     <div class="bar rv"></div>
