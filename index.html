@@ -210,9 +210,20 @@
   .contact-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
   .contact .btn.ghost{color:var(--bg);border-color:var(--bg)}
   .contact .btn.ghost:hover{background:var(--bg);color:var(--white)}
-  footer{border-top:1px solid var(--line)}
-  .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:30px 0;color:var(--mid)}
-  .foot .mark{color:var(--white)}
+  footer{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(700px,51.3vw,1000px);background:#030303;color:var(--white);overflow:hidden}
+  .f-bg{position:absolute;inset:0}
+  .f-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+  .foot,.f-end{position:relative;z-index:1;width:100%}
+  .foot{display:grid;grid-template-columns:1fr 1fr 1fr 1.25fr;gap:40px clamp(24px,3.4vw,52px);padding-top:clamp(70px,7.5vw,120px)}
+  .foot h3{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);margin-bottom:20px}
+  .foot ul{list-style:none;display:flex;flex-direction:column;gap:11px;font-size:13px}
+  .foot ul a,.f-link,.f-base a{transition:color .2s,border-color .2s}
+  .foot ul a:hover,.f-base a:hover{color:var(--soft)}
+  .f-cta p{font-size:13px;margin-bottom:22px}
+  .f-link{display:flex;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.35);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .f-link:hover{border-color:var(--white)}
+  .f-base{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12);padding-top:26px;padding-bottom:36px;font-size:13px;color:#a5a5a5}
+  .f-base a{margin-right:72px}
 
   /* ---------- WHATSAPP FLUTUANTE ---------- */
   .wa{position:fixed;right:22px;bottom:22px;z-index:50;width:56px;height:56px;border-radius:50%;background:var(--white);color:var(--bg);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transform:scale(0);transition:transform .3s}
@@ -241,6 +252,12 @@
     .plat-grid{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr 1fr}
     .services-bg{width:100%;right:-50%;opacity:.3}
+    footer{min-height:0;justify-content:flex-start}
+    .foot{grid-template-columns:1fr 1fr}
+    .f-cta{grid-column:1/-1}
+    .f-bg{position:static;order:1;display:block;width:100%;max-width:720px;margin:24px auto 0}
+    .f-bg img{position:static;height:auto;-webkit-mask:linear-gradient(transparent,#000 24%,#000 80%,transparent);mask:linear-gradient(transparent,#000 24%,#000 80%,transparent)}
+    .f-end{order:2}
   }
   .only-mob{display:none}
   @media (max-width:600px){
@@ -283,7 +300,8 @@
       background:linear-gradient(to top,rgba(22,22,22,.92) 18%,rgba(22,22,22,0))}
 
     /* Rodapé centralizado, livre do botão flutuante */
-    .foot{flex-direction:column;justify-content:center;text-align:center;gap:10px;padding:34px 0 104px}
+    .f-base{flex-direction:column;align-items:center;text-align:center;padding-bottom:100px}
+    .f-base a{margin:0}
     .wa{right:16px;bottom:16px;width:54px;height:54px}
   }
   @media (max-width:600px) and (max-height:700px){
@@ -577,10 +595,49 @@
 </section>
 
 <footer>
-  <div class="wrap foot small">
-    <a href="#" class="mark">GG</a>
-    <span>© 2026 Gabriel Gonçalves · E-commerce</span>
-    <span>Shopify · Bagy · Nuvemshop</span>
+  <picture class="f-bg">
+    <source media="(max-width:980px)" srcset="assets/footer/cena-mobile.webp">
+    <img loading="lazy" decoding="async" src="assets/footer/cena.webp" alt="Boneco de madeira trabalhando em um notebook, cercado por caixas de entrega e pelos símbolos da Shopify, Nuvemshop e Bagy">
+  </picture>
+  <div class="wrap foot">
+    <nav aria-label="Rodapé">
+      <h3>Navegar</h3>
+      <ul>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#banners">Banners</a></li>
+        <li><a href="#processo">Processo</a></li>
+        <li><a href="#faq">Dúvidas</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h3>Serviços</h3>
+      <ul>
+        <li><a href="#servicos">Lojas virtuais</a></li>
+        <li><a href="#servicos">UX/UI para vendas</a></li>
+        <li><a href="#servicos">Banners e campanhas</a></li>
+        <li><a href="#servicos">Manutenção</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Plataformas</h3>
+      <ul>
+        <li><a href="#plataformas">Shopify</a></li>
+        <li><a href="#plataformas">Bagy</a></li>
+        <li><a href="#plataformas">Nuvemshop</a></li>
+      </ul>
+    </div>
+    <div class="f-cta">
+      <h3>Vamos conversar</h3>
+      <p>Sua loja online começa com uma conversa.</p>
+      <a class="f-link" href="https://wa.me/5519983351785" target="_blank" rel="noopener"><span>Chamar no WhatsApp</span><span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="wrap f-end">
+    <div class="f-base">
+      <span>© 2026 Gabriel Gonçalves · E-commerce</span>
+      <a href="#">Voltar ao topo ↑</a>
+    </div>
   </div>
 </footer>
 
