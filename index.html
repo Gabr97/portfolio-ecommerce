@@ -168,17 +168,26 @@
   .about-facts span{color:var(--mid)}
 
   /* ---------- SERVIÇOS ---------- */
-  .services{position:relative;overflow:hidden;border-top:1px solid var(--line)}
-  .services-bg{position:absolute;right:-8%;top:-10%;bottom:-10%;width:60%;display:flex;gap:16px;transform:rotate(-8deg) scale(1.1);filter:grayscale(1) blur(9px) brightness(.8);opacity:.55;pointer-events:none}
-  .services-bg img{width:50%;height:100%;object-fit:cover;object-position:top}
-  .services::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--bg) 30%,rgba(22,22,22,.3) 100%);pointer-events:none}
+  .services{position:relative;overflow:hidden;border-top:1px solid var(--line);background:#121212}
+  .services-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%;pointer-events:none}
+  .services::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#121212 30%,transparent 58%);pointer-events:none}
   .services .wrap{position:relative;z-index:2}
-  .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:clamp(44px,5vw,72px);max-width:900px}
+  .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:clamp(44px,5vw,72px);max-width:660px}
   .svc{background:rgba(22,22,22,.88);padding:clamp(26px,3vw,40px);transition:background .25s}
   .svc:hover{background:rgba(38,38,38,.95)}
   .svc b{font-family:var(--display);font-weight:400;font-size:40px;line-height:1;color:var(--mid);display:block;margin-bottom:18px}
   .svc h3{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
   .svc p{font-size:14px;color:var(--soft)}
+
+  @media (min-width:981px){
+    .services{padding:clamp(70px,6vw,96px) 0}
+    .services .sec-title{font-size:clamp(56px,6vw,90px)}
+    .services .svc-grid{margin-top:40px;max-width:min(600px,46vw)}
+    .services .svc{padding:24px 26px}
+    .services .svc b{font-size:30px;margin-bottom:10px}
+    .services .svc h3{font-size:12px}
+    .services .svc p{font-size:13px}
+  }
 
   /* ---------- PLATAFORMAS ---------- */
   .plat{border-top:1px solid var(--line)}
@@ -264,7 +273,8 @@
     .banners-text{position:static}
     .plat-grid{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr 1fr}
-    .services-bg{width:100%;right:-50%;opacity:.3}
+    .services-bg{opacity:.22}
+    .svc-grid{max-width:none}
     .about-grid{grid-template-columns:1fr;justify-items:center;text-align:center}
     .about-text .bar,.about-text p{margin-left:auto;margin-right:auto}
     .about-facts{justify-content:center}
@@ -551,10 +561,7 @@
 
 <!-- SERVIÇOS -->
 <section class="sec services" id="servicos">
-  <div class="services-bg" aria-hidden="true">
-    <img loading="lazy" decoding="async" src="assets/thumbs/5.webp" alt="">
-    <img loading="lazy" decoding="async" src="assets/thumbs/4.webp" alt="">
-  </div>
+  <img class="services-bg" loading="lazy" decoding="async" src="assets/servicos/fundo.webp" width="1920" height="1080" alt="" aria-hidden="true">
   <div class="wrap">
     <div class="bar rv"></div>
     <h2 class="display sec-title rv">Serviços<br>prestados</h2>
