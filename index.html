@@ -251,6 +251,11 @@
   .wa{position:fixed;right:22px;bottom:22px;z-index:50;width:56px;height:56px;border-radius:50%;background:var(--white);color:var(--bg);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transform:scale(0);transition:transform .3s}
   .wa.show{transform:scale(1)}
   .wa svg{width:28px;height:28px}
+  .wa::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(170,170,170,.75);opacity:0;pointer-events:none}
+  .wa.show::after{animation:wa-ring 2.6s ease-out infinite}
+  .wa.show svg{animation:wa-beat 2.6s ease-in-out infinite}
+  @keyframes wa-ring{0%{transform:scale(1);opacity:.9}60%,100%{transform:scale(1.65);opacity:0}}
+  @keyframes wa-beat{0%,30%,100%{transform:scale(1)}12%{transform:scale(1.12)}}
 
   /* ---------- LIGHTBOX ---------- */
   .lb{position:fixed;inset:0;background:rgba(10,10,10,.97);z-index:100;display:none;flex-direction:column}
@@ -339,6 +344,7 @@
   }
   @media (prefers-reduced-motion:reduce){
     .ticker-track,.rail-track{animation:none}
+    .wa.show::after,.wa.show svg{animation:none}
     .rv{opacity:1;transform:none;transition:none}
     .rcard img{transition:none}
   }
@@ -737,6 +743,16 @@
   document.getElementById('lb-close').onclick = close;
   lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-body')) close(); });
   addEventListener('keydown', e => { if (e.key === 'Escape') { close(); document.body.classList.remove('menu-open'); } });
+  // Título da aba muda enquanto o visitante está fora
+  const titulo = document.title, chamadas = ['Não vá embora ainda', 'Monte agora sua loja'];
+  let alternar;
+  document.addEventListener('visibilitychange', () => {
+    clearInterval(alternar);
+    if (!document.hidden) { document.title = titulo; return; }
+    let i = 0;
+    document.title = chamadas[0];
+    alternar = setInterval(() => { document.title = chamadas[++i % chamadas.length]; }, 1800);
+  });
 </script>
 </body>
 </html>
