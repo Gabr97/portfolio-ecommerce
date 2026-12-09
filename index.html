@@ -257,6 +257,21 @@
   @keyframes wa-ring{0%{transform:scale(1);opacity:.9}60%,100%{transform:scale(1.65);opacity:0}}
   @keyframes wa-beat{0%,30%,100%{transform:scale(1)}12%{transform:scale(1.12)}}
 
+  /* ---------- BORDA BRILHANTE QUE SEGUE O MOUSE ---------- */
+  @media (hover:hover) and (pointer:fine){
+    .svc,.step,.pcard{position:relative;--mx:-999px;--my:-999px;--glow:255,255,255}
+    .pcard.main{--glow:149,191,71}
+    .svc::before,.step::before,.pcard::before,
+    .svc::after,.step::after,.pcard::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s}
+    .svc::before,.step::before,.pcard::before{background:radial-gradient(260px circle at var(--mx) var(--my),rgba(var(--glow),.07),transparent 70%)}
+    .svc::after,.step::after,.pcard::after{padding:1.5px;background:radial-gradient(300px circle at var(--mx) var(--my),rgba(var(--glow),1),rgba(var(--glow),.4) 40%,transparent 72%);
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+      mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+    .pcard.main::after{padding:3px}
+    :is(.svc-grid,.steps,.plat-grid):hover>*::before,
+    :is(.svc-grid,.steps,.plat-grid):hover>*::after{opacity:1}
+  }
+
   /* ---------- LIGHTBOX ---------- */
   .lb{position:fixed;inset:0;background:rgba(10,10,10,.97);z-index:100;display:none;flex-direction:column}
   .lb.open{display:flex}
@@ -752,6 +767,16 @@
     let i = 0;
     document.title = chamadas[0];
     alternar = setInterval(() => { document.title = chamadas[++i % chamadas.length]; }, 1800);
+  });
+  // Borda brilhante: cada card recebe a posição do mouse
+  document.querySelectorAll('.svc-grid,.steps,.plat-grid').forEach(grid => {
+    grid.addEventListener('pointermove', e => {
+      for (const card of grid.children) {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      }
+    }, {passive:true});
   });
 </script>
 </body>
